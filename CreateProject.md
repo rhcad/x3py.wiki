@@ -16,7 +16,31 @@ makeplugin.py 的功能：复制一个工程的所有文件到新的目录，然
 
 ## 方法二、手动创建工程 ##
 
-使用Visual Studio的向导创建工程后，按照下列步骤可配置为插件工程。
+使用Visual Studio的向导创建工程（MFC App、MFC DLL、Win32 DLL、ActiveX 等）后，按照下列步骤可配置为插件工程。
 
-1. 设置包含路径
+1. 在工程属性中加入包含路径
+
+    包含内核接口目录 `somepath\interface\core` 和其他必要的包的接口目录，例如 `somepath\interface\controller` ，需要根据实际目录情况来设置 interface 目录的相对目录名。
+
 1. 包含插件实现文件
+
+    在工程的一个CPP文件（例如 module.cpp）中，包含下面的代码就可实现一个最简单的插件：
+
+        #include <module/plugininc.h>
+        #include <module/pluginimpl.h>
+        #include <module/modulemacro.h>
+
+        //#include "yourclass.h"
+
+        XBEGIN_DEFINE_MODULE()
+            //XDEFINE_CLASSMAP_ENTRY(yourclass)
+        XEND_DEFINE_MODULE_DLL()
+
+        OUTAPI bool x3InitializePlugin()
+        {
+            return true;
+        }
+
+        OUTAPI void x3UninitializePlugin()
+        {
+        }

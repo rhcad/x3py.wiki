@@ -4,8 +4,6 @@ This is Simplified Chinese Edition Document of x3py framework.
 
 1. [为什么要设计此框架](wiki/WhyDesign)
 1. [关于插件](wiki/AboutPlugin)
-1. [在Windows上编译](wiki/CompileOnWin)
-1. [在Linux/MacOSX上编译](wiki/CompileOnUnix)
 1. [如何使用插件接口](wiki/UsePlugin)(TODO)
 1. [如何加载插件](wiki/LoadPlugin)(TODO)
 1. [如何实现插件](wiki/DevolopPlugin)(TODO)
