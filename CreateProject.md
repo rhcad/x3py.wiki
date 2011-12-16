@@ -44,3 +44,10 @@ makeplugin.py 的功能：复制一个工程的所有文件到新的目录，然
         OUTAPI void x3UninitializePlugin()
         {
         }
+
+    如果不需要实现任何接口，则可以只包含下面更简单的代码：
+
+        #include <module/plugininc.h>
+        #include <module/pluginimpl.h>
+        #include <module/modulemacro.h>
+        XDEFINE_EMPTY_MODULE()
