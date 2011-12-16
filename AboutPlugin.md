@@ -15,7 +15,7 @@
 
 ### 2、C++程序使用C++插件
 
-在C++的主程序或动态库中使用C++插件时，先加载各个插件动态库，然后就可使用插件接口。插件加载方式的详细说明见 [如何加载插件](wiki/LoadPlugin)。
+在C++的主程序或动态库中使用C++插件时，先加载各个插件动态库，然后就可使用插件接口。插件加载方式的详细说明见 [如何加载插件](https://github.com/rhcad/x3py/wiki/LoadPlugin)。
 
 ### 3、Python等语言使用C++插件
 
@@ -34,7 +34,7 @@ x3InitPlugin 函数用于在插件加载时进行初始化、向管理器登记�
 
 x3Initialize 函数由各个插件自行实现，用来完成附加的初始化操作。
 
-插件加载方式的详细说明见 [如何加载插件](wiki/LoadPlugin)。
+插件加载方式的详细说明见 [如何加载插件](https://github.com/rhcad/x3py/wiki/LoadPlugin)。
 
 
 ### 2、卸载插件
@@ -53,4 +53,4 @@ x3Uninitialize 函数由各个插件自行实现，用来完成附加的资源�
 
 x3::Object模板类通过x3::createObject函数去调用 x3CreateObject 导出函数来创建对象。如果插件自身的 x3InternalCreate 不能创建对象，则再转给插件管理器，由后者根据类ID查找对应插件，然后调用对应插件的 x3InternalCreate 函数。
 
-插件接口的更多使用说明见 [如何使用插件接口](wiki/UsePlugin)。
+插件接口的更多使用说明见 [如何使用插件接口](https://github.com/rhcad/x3py/wiki/UsePlugin)。
