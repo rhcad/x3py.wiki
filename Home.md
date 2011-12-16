@@ -1,4 +1,4 @@
-﻿Welcome to the x3py wiki!
+Welcome to the x3py wiki!
 
 This is Simplified Chinese Edition Document of x3py framework.
 
@@ -13,6 +13,7 @@ This is Simplified Chinese Edition Document of x3py framework.
 1. [目录结构](wiki/FolderStructure)
 1. [关于SWIG](wiki/AboutSWIG)
 1. [如何用SWIG实现集成插件](wiki/UseSWIG)
+1. [事件驱动机制（Observer）](wiki/Observer)
 1. [常见的插件架构模式](wiki/ArchitecturePattern)
 1. [如何记录日志](wiki/Logging)
 1. [多线程安全性](wiki/MultiThread)

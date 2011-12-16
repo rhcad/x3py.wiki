@@ -2,13 +2,55 @@
 
 本框架所提到的C++插件，是指在动态链接库文件（DLL/SO）或可执行主程序文件的基础上，在此文件中实现了统一的导出函数，这样其他模块就可以自动通过这些导出函数访问其接口的功能。
 
-## 插件原理图
-![插件原理图](http://hiphotos.baidu.com/x3py/pic/item/d77f70f536d12f2e1afc8b2b4fc2d56284356821.jpg)
+## 一、插件原理
+![插件原理图](http://hiphotos.baidu.com/x3py/pic/item/10ad952733fa828b1ead81a8fd1f4134960a5a10.jpg)
 
-## 插件调用序列图
-### 加载插件
-![加载插件序列图](http://hiphotos.baidu.com/x3py/pic/item/3d1c84fe08fa513d77b048953d6d55fbb3fbd98c.jpg)
-### 使用插件接口
+插件系统主要有两种使用形式，一是在C++的主程序或动态库中使用C++插件，另一种是在Python等其他编程语言中使用C++插件。
 
-### 卸载插件
-![卸载插件序列图](http://hiphotos.baidu.com/x3py/pic/item/3b99145c251f95ca0960b6fdc9177f3e6609520d.jpg)
+### 1、插件管理器（x3manager）
+
+插件管理器（x3manager）也是一个插件，按照统一标准实现了插件的导出函数。x3manager插件的主要作用是在多个插件之间进行**中介**联系，从而允许插件之间能够互相访问而不直接发生联系，各个插件动态库加载后自动向x3manager登记。例如要创建一个对象，通过插件管理器来查询是在哪个插件中实现了该类，从而创建出对象、访问接口功能。
+
+相对于之前的 [x3c插件框架](https://github.com/rhcad/x3c "github-x3c")，x3py插件框架中的插件管理器不负责插件动态库的加载管理，只保留中介作用，由应用程序等外部模块来加载插件动态库文件。由于提供了多种加载方法，这样更灵活、职责更清晰。
+
+### 2、C++程序使用C++插件
+
+在C++的主程序或动态库中使用C++插件时，先加载各个插件动态库，然后就可使用插件接口。插件加载方式的详细说明见 [如何加载插件](wiki/LoadPlugin)。
+
+### 3、Python等语言使用C++插件
+
+在 Python、Perl、Ruby、Java、C#、PHP 等编程语言中要使用C++插件，是通过 [SWIG](http://www.swig.org/) 得到接口封装的C++代码文件，然后将此代码文件编译出动态库文件，在此动态库内部自动加载对应的C++插件，这样在其他编程语言中调用脚本代码时就能自动转接到C++接口中。
+
+## 二、插件调用过程
+
+在插件实现时，通过包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "浏览 module/pluginimpl.h") 文件，自动实现了 x3InternalCreate、x3InitPlugin、x3FreePlugin、x3CreateObject 这四个导出函数，通过导出函数就可在插件之间建立联系。下面将说明这四个导出函数之间的联系。
+
+### 1、加载插件
+![加载插件的序列图](http://hiphotos.baidu.com/x3py/pic/item/5b90b59da0ec08fa69910fec59ee3d6d54fbda09.jpg)
+
+使用 x3LoadLibrary 函数加载动态库文件。使用此函数而不是WinAPI的 LoadLibraryA 函数，是为了确保在VC++、Win GCC、Linux、Mac 等编译环境下能正常加载动态库文件，且确保自动调用 x3InitPlugin 函数进行插件初始化。
+
+x3InitPlugin 函数用于在插件加载时进行初始化、向管理器登记（x3RegisterPlugin）此插件的所有类ID（CLSID串）。通过在插件CPP文件中包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 文件，自动实现了 x3InitPlugin。
+
+x3Initialize 函数由各个插件自行实现，用来完成附加的初始化操作。
+
+插件加载方式的详细说明见 [如何加载插件](wiki/LoadPlugin)。
+
+
+### 2、卸载插件
+![卸载插件的序列图](http://hiphotos.baidu.com/x3py/pic/item/2e18820ca8d3fd1ffa87be71304e251f94ca5f10.jpg)
+
+使用 x3FreeLibrary 函数卸载动态库文件。使用此函数而不是WinAPI的 FreeLibrary 函数，是为了确保在VC++、Win GCC、Linux、Mac 等编译环境下能正常卸载动态库文件，且确保自动调用 x3FreePlugin 函数进行插件注销。
+
+x3FreePlugin 函数用于在插件卸载时进行对象释放、向管理器注销（x3UnregisterPlugin）此插件的信息。通过在插件CPP文件中包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 文件，自动实现了 x3FreePlugin。
+
+x3Uninitialize 函数由各个插件自行实现，用来完成附加的资源释放操作。
+
+### 3、使用插件接口
+![使用插件接口的序列图](http://hiphotos.baidu.com/x3py/pic/item/1f4db890d158ccbfdd32a97119d8bc3eb0354110.jpg)
+
+通过使用智能指针模板类 [x3::Object](https://github.com/rhcad/x3py/blob/master/interface/core/objptr.h "objptr.h") 来使用插件接口，自动处理引用计数。
+
+x3::Object模板类通过x3::createObject函数去调用 x3CreateObject 导出函数来创建对象。如果插件自身的 x3InternalCreate 不能创建对象，则再转给插件管理器，由后者根据类ID查找对应插件，然后调用对应插件的 x3InternalCreate 函数。
+
+插件接口的更多使用说明见 [如何使用插件接口](wiki/UsePlugin)。
