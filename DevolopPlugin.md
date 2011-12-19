@@ -2,7 +2,7 @@
 
 ## 一、定义接口
 
-在一个H文件中定义接口，此接口从 x3::IObject 派生，包含纯虚函数，使用 X3DEFINE_IID(接口名) 定义接口ID。例如下面定义了有两个纯虚函数的接口 ISimple：
+在一个H文件中定义接口，此接口从 x3::IObject 派生，包含纯虚函数，使用 `X3DEFINE_IID`(接口名) 定义接口ID。例如下面定义了有两个纯虚函数的接口 ISimple：
 
     class ISimple : public x3::IObject
     {
@@ -11,7 +11,7 @@
         virtual int subtract(int a, int b) const = 0;
     };
 
-X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/blob/master/interface/core/iobject.h "interface/core/iobject.h") 中定义的，通常包含 [objptr.h](https://github.com/rhcad/x3py/blob/master/interface/core/objptr.h "interface/core/objptr.h") 更方便些，下面是接口文件的完整形式：
+`X3DEFINE_IID` 和 `x3::IObject` 是在 [iobject.h](https://github.com/rhcad/x3py/blob/master/interface/core/iobject.h "interface/core/iobject.h") 中定义的，通常包含 [objptr.h](https://github.com/rhcad/x3py/blob/master/interface/core/objptr.h "interface/core/objptr.h") 更方便些，下面是接口文件的完整形式：
 
     #ifndef X3_EXAMPLE_ISIMPLE_H
     #define X3_EXAMPLE_ISIMPLE_H
@@ -41,7 +41,7 @@ X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/bl
 
 ## 三、实现接口
 
-实现接口就是定义一个类，从接口派生并实现其接口函数。由于没有使用C++的RTTI机制，所以使用 X3BEGIN_CLASS_DECLARE 等宏来指定一个类实现了哪些接口，这样就可以从一种接口转换到另一种接口。这些宏是在 [module/classmacro.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/classmacro.h "core/module/classmacro.h") 中定义的。
+实现接口就是定义一个类，从接口派生并实现其接口函数。由于没有使用C++的RTTI机制，所以使用 `X3BEGIN_CLASS_DECLARE` 等宏来指定一个类实现了哪些接口，这样就可以从一种接口转换到另一种接口。这些宏是在 [module/classmacro.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/classmacro.h "core/module/classmacro.h") 中定义的。
 
     #ifndef X3_EXAMPLE_SIMPLE_IMPL_H
     #define X3_EXAMPLE_SIMPLE_IMPL_H
@@ -99,7 +99,7 @@ X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/bl
 
 插件中的实现类一般不直接用于实例化对象，而是通过 [x3::Object](https://github.com/rhcad/x3py/blob/master/interface/core/objptr.h "interface/core/objptr.h") 智能指针模板类来创建对象的。需要在插件中登记有哪些可供实例化的类、是否是单实例类。
 
-登记实现类的具体做法是在工程的一个CPP文件（通常为 module.cpp）中，包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 和 [modulemacro.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/modulemacro.h "module/modulemacro.h") 文件，然后使用 XBEGIN_DEFINE_MODULE 等宏来申明有哪些实现类。例如：
+登记实现类的具体做法是在工程的一个CPP文件（通常为 module.cpp）中，包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 和 [modulemacro.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/modulemacro.h "module/modulemacro.h") 文件，然后使用 `XBEGIN_DEFINE_MODULE` 等宏来申明有哪些实现类。例如：
 
     #include <module/plugininc.h>
     #include <module/pluginimpl.h>      // 实现插件的导出函数
@@ -121,7 +121,7 @@ X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/bl
     {
     }
 
-其中 x3InitializePlugin 和 x3UninitializePlugin 函数由自己实现，用于额外的初始化和释放操作。
+其中 `x3InitializePlugin()` 和 `x3UninitializePlugin()` 函数由自己实现，用于额外的初始化和释放操作。
 
 如果某个插件不实现任何接口，只使用其他插件的接口，则可以在module.cpp中使用下面更简单的形式：
 
