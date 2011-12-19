@@ -27,7 +27,7 @@ X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/bl
 
     #endif
 
-其中 `#ifndef` 的卫式定义形式使用于绝大多数编译器，在VC++中也可以使用 `#pragma once` 的简单形式代替。
+其中 `#ifndef` 的卫式定义形式适用于绝大多数编译器，在VC++中也可以使用 `#pragma once` 的简单形式代替。
 
 既可以在每个H文件只定义一个接口，也可以在一个H文件中定义多个接口，根据复杂程度和喜好决定。接口文件名和接口命名风格根据自己需要决定。
 
@@ -66,7 +66,7 @@ X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/bl
 
 上面是CSimple实现类的例子。其中构造函数和析构函数申明为保护函数，所实现的接口函数申明为私有函数，这是推荐方式，但不是必须的。这样做是为了明确表明不允许直接实例化和delete销毁（当然也不可能实例化，因为IObject函数还没有实现），也不允许直接调用实现类的接口函数。
 
-一个实现类可以实现一个或多个接口，还可以从已有的实现类派生以便继承所有的接口实现（实现继承）。下面是实现继承的一个例子：
+一个实现类可以实现一个或多个接口，还可以从已有的实现类派生以便继承所有的接口实现（实现继承），或者重载已实现的接口函数。下面是实现继承的一个例子：
 
     #ifndef X3_EXAMPLE_SIMPLE_IMPL2_H
     #define X3_EXAMPLE_SIMPLE_IMPL2_H
@@ -95,3 +95,37 @@ X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/bl
 
     #endif
 
+## 四、登记实现类
+
+插件中的实现类一般不直接用于实例化对象，而是通过 [x3::Object](https://github.com/rhcad/x3py/blob/master/interface/core/objptr.h "interface/core/objptr.h") 智能指针模板类来创建对象的。需要在插件中登记有哪些可供实例化的类、是否是单实例类。
+
+登记实现类的具体做法是在工程的一个CPP文件（通常为 module.cpp）中，包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 和 [modulemacro.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/modulemacro.h "module/modulemacro.h") 文件，然后使用 XBEGIN_DEFINE_MODULE 等宏来申明有哪些实现类。例如：
+
+    #include <module/plugininc.h>
+    #include <module/pluginimpl.h>      // 实现插件的导出函数
+    #include <module/modulemacro.h>     // 登记实现类的宏定义
+
+    #include "plsimple.h"               // 包含实现类
+
+    XBEGIN_DEFINE_MODULE()
+        XDEFINE_CLASSMAP_ENTRY(CSimple) // 登记普通实现类或单实例类
+        XDEFINE_CLASSMAP_ENTRY_Singleton(YourSingletonClass)
+    XEND_DEFINE_MODULE_DLL()            // 插件动态库
+
+    OUTAPI bool x3InitializePlugin()    // 插件加载时执行，用于额外初始化
+    {
+        return true;
+    }
+
+    OUTAPI void x3UninitializePlugin()  // 插件卸载时执行，用于释放额外数据
+    {
+    }
+
+其中 x3InitializePlugin 和 x3UninitializePlugin 函数由自己实现，用于额外的初始化和释放操作。
+
+如果某个插件不实现任何接口，只使用其他插件的接口，则可以在module.cpp中使用下面更简单的形式：
+
+    #include <module/plugininc.h>
+    #include <module/pluginimpl.h>
+    #include <module/modulemacro.h>
+    XDEFINE_EMPTY_MODULE()
