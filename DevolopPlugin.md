@@ -1,3 +1,97 @@
-# 如何实现插件(TODO)
+# 如何实现插件
 
-TODO: 待编写
+## 一、定义接口
+
+在一个H文件中定义接口，此接口从 x3::IObject 派生，包含纯虚函数，使用 X3DEFINE_IID(接口名) 定义接口ID。例如下面定义了有两个纯虚函数的接口 ISimple：
+
+    class ISimple : public x3::IObject
+    {
+        X3DEFINE_IID(ISimple);
+        virtual int add(int a, int b) const = 0;
+        virtual int subtract(int a, int b) const = 0;
+    };
+
+X3DEFINE_IID 和 x3::IObject 是在 [iobject.h](https://github.com/rhcad/x3py/blob/master/interface/core/iobject.h "interface/core/iobject.h") 中定义的，通常包含 [objptr.h](https://github.com/rhcad/x3py/blob/master/interface/core/objptr.h "interface/core/objptr.h") 更方便些，下面是接口文件的完整形式：
+
+    #ifndef X3_EXAMPLE_ISIMPLE_H
+    #define X3_EXAMPLE_ISIMPLE_H
+
+    #include <objptr.h>
+
+    class ISimple : public x3::IObject
+    {
+        X3DEFINE_IID(ISimple);
+        virtual int add(int a, int b) const = 0;
+        virtual int subtract(int a, int b) const = 0;
+    };
+
+    #endif
+
+其中 `#ifndef` 的卫式定义形式使用于绝大多数编译器，在VC++中也可以使用 `#pragma once` 的简单形式代替。
+
+既可以在每个H文件只定义一个接口，也可以在一个H文件中定义多个接口，根据复杂程度和喜好决定。接口文件名和接口命名风格根据自己需要决定。
+
+## 二、定义类UID
+
+一个组件类如果要让外部模块能创建对象实例，需要指定组件类的全局唯一标识信息，一般采用GUID串来标识组件类。下面的例子定义了一个类UID常量clsidSimple：
+
+    const char* const clsidSimple = "94071767-ba6b-4769-9eb4-2ebf469289f3";
+
+既可以在单独的H文件中定义类UID，也可以与接口定义在同一个文件中。通常习惯：如果一个组件类支持多个接口，则将类ID定义在单独的H文件，然后每个接口文件包含此类ID文件；如果一个组件类仅支持一个接口（除IObject外），为方便起见则将类UID和接口定义在同一个文件中。
+
+## 三、实现接口
+
+实现接口就是定义一个类，从接口派生并实现其接口函数。由于没有使用C++的RTTI机制，所以使用 X3BEGIN_CLASS_DECLARE 等宏来指定一个类实现了哪些接口，这样就可以从一种接口转换到另一种接口。这些宏是在 [module/classmacro.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/classmacro.h "core/module/classmacro.h") 中定义的。
+
+    #ifndef X3_EXAMPLE_SIMPLE_IMPL_H
+    #define X3_EXAMPLE_SIMPLE_IMPL_H
+
+    #include <plsimple/isimple.h>   // 包含接口定义
+
+    class CSimple : public ISimple  // 从接口派生
+    {
+        X3BEGIN_CLASS_DECLARE(CSimple, clsidSimple) // 指定类ID
+            X3DEFINE_INTERFACE_ENTRY(ISimple)       // 指定实现的接口
+        X3END_CLASS_DECLARE()
+    protected:
+        CSimple();
+        virtual ~CSimple();
+
+    private:
+        virtual int add(int a, int b) const;
+        virtual int subtract(int a, int b) const;
+    };
+
+    #endif
+
+上面是CSimple实现类的例子。其中构造函数和析构函数申明为保护函数，所实现的接口函数申明为私有函数，这是推荐方式，但不是必须的。这样做是为了明确表明不允许直接实例化和delete销毁（当然也不可能实例化，因为IObject函数还没有实现），也不允许直接调用实现类的接口函数。
+
+一个实现类可以实现一个或多个接口，还可以从已有的实现类派生以便继承所有的接口实现（实现继承）。下面是实现继承的一个例子：
+
+    #ifndef X3_EXAMPLE_SIMPLE_IMPL2_H
+    #define X3_EXAMPLE_SIMPLE_IMPL2_H
+
+    #include "plsimple.h"           // 包含基实现类
+    #include <plsimple/isimple2.h>  // 包含附加接口
+    #include <plsimple/isimple3.h>
+
+    class CSimple2
+        : public CSimple            // 从基实现类派生
+        , public ISimple2           // 从附加接口派生
+        , public ISimple3
+    {
+        X3BEGIN_CLASS_DECLARE(CSimple2, clsidSimple)
+            X3DEFINE_INTERFACE_ENTRY(ISimple2) // 指定实现的接口
+            X3DEFINE_INTERFACE_ENTRY(ISimple3)
+            X3USE_INTERFACE_ENTRY(CSimple)     // 继承已实现的所有接口
+        X3END_CLASS_DECLARE()
+    protected:
+        CSimple2() {}
+
+    private:
+        virtual int add(const std::vector<int>& nums) const;
+        virtual x3::AnyObject createSimple();
+    };
+
+    #endif
+

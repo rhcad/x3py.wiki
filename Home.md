@@ -6,7 +6,7 @@ This is Simplified Chinese Edition Document of x3py framework.
 1. [关于插件](wiki/AboutPlugin)
 1. [如何使用插件接口](wiki/UsePlugin)(TODO)
 1. [如何加载插件](wiki/LoadPlugin)(TODO)
-1. [如何实现插件](wiki/DevolopPlugin)(TODO)
+1. [如何实现插件](wiki/DevolopPlugin)
 1. [如何创建插件工程](wiki/CreateProject)
 1. [目录结构](wiki/FolderStructure)
 1. [关于SWIG](wiki/AboutSWIG)(TODO)
