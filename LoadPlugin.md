@@ -93,6 +93,8 @@
 
 ## 4、其他内容
 
-此处不介绍另外两种不常用的加载方式（原生加载方式和静态链接库方式），具体例子见 [source/example/consoledemo/main.cpp](https://github.com/rhcad/x3py/blob/master/source/example/consoledemo/main.cpp "consoledemo/main.cpp")。
+此处不介绍另外两种不常用的加载方式（原生加载方式和[静态链接库](https://github.com/rhcad/x3py/wiki/StaticLibPlugin "wiki/StaticLibPlugin")方式），具体例子见 [source/example/consoledemo/main.cpp](https://github.com/rhcad/x3py/blob/master/source/example/consoledemo/main.cpp "consoledemo/main.cpp")。
 
-使用x3LoadLibrary和x3FreeLibrary函数来加载插件，而不是用LoadLibrary或LoadLibraryA，原因后者只能在Windows上才能使用。而使用x3LoadLibrary则同时适用于Windows/Linux/MacOSX等系统，对于Windows平台还对GCC编译方式进行了修正，这样确保能正常加载插件。
+使用 **`x3LoadLibrary`** 和 **`x3FreeLibrary`** 函数来加载插件，而不是用LoadLibrary或LoadLibraryA，原因后者只能在Windows上才能使用。而使用x3LoadLibrary则同时适用于 Windows/Linux/MacOSX 等操作系统，对于Windows平台还对GCC编译方式进行了修正，这样确保能正常加载插件。
+
+C++插件后缀名为 **`*.pln`** ，而不是 `*.dll`、`*.so`、`*.plugin.dll` ，其原因是在不同操作系统中用统一的后缀名，避免条件定义；同时避免与普通动态库混淆，这样遍历目录批量加载插件时可跳过普通动态库文件。
