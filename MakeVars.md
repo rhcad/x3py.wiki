@@ -1,0 +1,81 @@
+# Makefile 说明
+
+## 变量说明（C++程序和插件）
+
+* **PROJNAME**: 
+* **PKGNAME**: 
+* **TARGET**: 
+* **INCLUDES**: 
+* **LIBS**: 
+
+
+* ROOTDIR: 
+* INTERFACE_DIR: 
+* INSTALL_DIR: 
+* PLUGINS_DIR: 
+* SUBDIRS: 
+* SOURCES: 
+* OBJS: 
+
+
+* **VCBIN**: 
+* **VCINC**: 
+* **WINSDKINC**: 
+* **VCLIBS**: 
+
+
+* CPP: 
+* LINK: 
+* AR: 
+* CPPFLAGS: 
+* LDFLAGS: 
+* ARFLAGS: 
+
+
+* OUTFLAG: 
+* LIBPATHFLAG: 
+* LIBFLAG: 
+* LIBPRE: 
+* LIBEND: 
+* LIBEXT: 
+* OBJEXT: 
+* APPEXT: 
+
+
+* OS: 
+* IS_WIN: 
+* IS_MACOSX: 
+* IS_CONSOLE: 
+* IS_LIB: 
+
+
+## 变量说明（SWIG插件）
+
+* **PYTHON_INCLUDE**: 
+* **PYTHON_LIB**: 
+* **PYTHON_LIBFILE**: 
+* **PERL5_INCLUDE**: 
+* **PERL5_LIB**: 
+* **PERL5_LIBFILE**: 
+* **RUBY_INCLUDE**: 
+* **RUBY_LIB**: 
+* **RUBY_LIBFILE**: 
+* **JAVA_INCLUDE**: 
+* **SWIG_BIN**: 
+
+
+* SWIG_TYPE: 
+* SWIG_INCLUDE: 
+* SWIG_LIBPATH: 
+* SWIG_LIBFILE: 
+* SWIG_TESTEXT: 
+* TESTFILE: 
+* USE_PYTHON: 
+* USE_PERL: 
+* USE_JAVA: 
+* USE_RUBY: 
+* SWIG_OUTDIR: 
+* SWIG_CC: 
+* SWIG_PRE: 
+* SWIG_EXT: 
+* WRAPFILE: 
