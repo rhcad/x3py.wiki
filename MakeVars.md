@@ -22,23 +22,31 @@
 如果需要使用VC++编译器进行编译，需要定义VCBIN环境变量、在Windows上安装Unix环境模拟软件 
 [MSYS](http://www.mingw.org/wiki/MSYS/ "mingw.org/wiki/MSYS")，还需要使用 [GCC](http://tdm-gcc.tdragon.net/download "Download GCC") 进行文件依赖分析（生成.d文件，不需要GCC编译）。
 
+对于VC++6.0，需要将 MSDev98\Bin 目录（例如 `C:\Program Files\Microsoft Visual Studio\Common\MSDev98\Bin` ）添加到 PATH 环境变量中，否则 cl.exe 会找不到依赖的DLL。
+
 * **VCBIN**
 
       VC++的cl.exe所在目录，末尾有目录分隔符，如果不设置该变量则使用GCC编译并忽略下面几个变量。下面是示例值（需要根据实际安装路径和是否为64位VS来定，末尾有分隔符）：
 
-      `D:\Soft\VS2008\VC\bin\amd64\`
+      `D:\Soft\VS2008\VC\bin\amd64\`   (VC90x64)
+
+      `C:\Program Files\Microsoft Visual Studio\VC98\Bin\`  (VC6)
 
 * **VCINC**
 
       VC++的包含路径，格式参见INCLUDES，不要包含VC++特殊编译选项，该变量将合并到 INCLUDES 变量中。下面是示例值（需要根据实际安装路径和是否为64位VS来定）：
 
-      `-I"D:\Soft\VS2008\VC\include"`
+      `-I"D:\Soft\VS2008\VC\include"`  (VC90x64)
+
+      `-I"C:\Program Files\Microsoft Visual Studio\VC98\Include"`  (VC6)
 
 * **WINSDKINC**
 
-      Microsoft Windows SDK 的包含路径，格式参见INCLUDES，包含VC++特殊编译选项，每个选项以减号开头而不是以除号开头。下面是示例值（需要根据实际安装路径和是否为64位VS来定）：
+      包含VC++特殊编译选项和 Microsoft Windows SDK 的包含路径（用 VC2005或2008时），格式参见INCLUDES，每个选项以减号开头而不是以除号开头。下面是示例值（需要根据实际安装路径和是否为64位VS来定）：
 
       `-EHsc -MD -W4 -DUNICODE -I"C:\Program Files\Microsoft SDKs\Windows\v6.0A\Include"`
+
+      `-EHsc -MD -W3 -DUNICODE`  (VC6)
 
 * **VCLIBS**
 
@@ -47,6 +55,8 @@
       下面是示例值（需要根据实际安装路径和是否为64位VS来定）：
 
       `-MACHINE:X64 -libpath:"C:\Program Files\Microsoft SDKs\Windows\v6.0A\Lib\x64" -libpath:"D:\Soft\VS2008\VC\lib\amd64"`
+
+      `-MACHINE:I386 -libpath:"C:\Program Files\Microsoft Visual Studio\VC98\Lib"`  (VC6)
 
 ### 自动形成的命令常量
 
@@ -83,7 +93,7 @@
 ### 条件判断常量
 
 * OS: 所在操作系统类型
-* **IS_WIN**: 所在操作系统为 MS Windows 或未定义
+* **IS_WIN**: 所在操作系统为 Windows 或未定义
 * IS_MACOSX: 所在操作系统为 Mac OS X 或未定义
 * IS_CONSOLE: 当前程序为控制台程序或未定义，在包含config.mk前加上 `APPTYPE  =console` 来标识控制台程序
 * IS_LIB: 当前工程为静态库或未定义，在包含config.mk前加上 `CPPFLAGS += -D_LIB` 来标识静态库
@@ -91,19 +101,29 @@
 
 ## 二、变量说明（SWIG插件）
 
-### 可能需要配置的环境变量
+### 主要环境变量（Linux和MacOSX可能不需要设置）
 
-* **PYTHON_INCLUDE**: 包含 python.h 的目录
-* **PYTHON_LIB**: 包含 python 库文件的目录
-* **PYTHON_LIBFILE**: python 库文件名，没有后缀名
-* **PERL5_INCLUDE**: 包含 perl.h 的目录
-* **PERL5_LIB**: 包含 perl 库文件的目录
-* **PERL5_LIBFILE**: perl 库文件名，没有后缀名
-* **RUBY_INCLUDE**: 包含 ruby.h 的目录
-* **RUBY_LIB**: 包含 ruby 库文件的目录
-* **RUBY_LIBFILE**: ruby 库文件名，没有后缀名
-* **JAVA_INCLUDE**: 包含 jni.h 的目录
-* **SWIG_BIN**: 包含 swig.exe 的目录，末尾有目录分隔符
+* **SWIG_BIN**: 包含 swig.exe 的目录，末尾有目录分隔符。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
+
+* **PYTHON_INCLUDE**: 包含 python.h 的目录。
+
+* **PYTHON_LIB**: 包含 python 库文件的目录，在 Windows 上需要设置。
+
+* **PYTHON_LIBFILE**: python 库文件名，没有后缀名。由于 [ActivePython](http://downloads.activestate.com/ActivePython/releases/ "Download ActivePython") 默认是用VC++编译的，因此如果使用该 Python 发行版时也需要使用VC++编译Python插件，例如使用 ActivePython 2.7 时该变量填写为 `python27`。
+
+* **PERL5_INCLUDE**: 包含 perl.h 的目录。
+
+* **PERL5_LIB**: 包含 perl 库文件的目录，在 Windows 上需要设置。
+
+* **PERL5_LIBFILE**: perl 库文件名，没有后缀名。
+
+* **RUBY_INCLUDE**: 包含 ruby.h 的目录。
+* **RUBY_LIB**: 包含 ruby 库文件的目录，在 Windows 上需要设置。
+* **RUBY_LIBFILE**: ruby 库文件名，没有后缀名。
+
+* **JAVA_INCLUDE**: 包含 jni.h 的目录。
+
+* **JAVA_BIN**: 包含 javac.exe 的目录，末尾有目录分隔符。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
 
 ### 自动形成的辅助常量
 
