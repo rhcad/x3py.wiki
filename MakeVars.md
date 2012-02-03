@@ -26,9 +26,9 @@
 
 * **VCBIN**
 
-      VC++的cl.exe所在目录，末尾有目录分隔符，如果不设置该变量则使用GCC编译并忽略下面几个变量。下面是示例值（需要根据实际安装路径和是否为64位VS来定，末尾有分隔符）：
+      VC++的cl.exe所在目录，末尾有反斜号，如果不设置该变量则使用GCC编译并忽略下面三个环境变量。下面是示例值（需要根据实际安装路径和是否为64位VS来定，末尾有分隔符）：
 
-      `D:\Soft\VS2008\VC\bin\amd64\`   (VC90x64)
+      `D:\Soft\VS2008\VC\bin\amd64\`   (VC90 x64)
 
       `C:\Program Files\Microsoft Visual Studio\VC98\Bin\`  (VC6)
 
@@ -36,7 +36,7 @@
 
       VC++的包含路径，格式参见INCLUDES，不要包含VC++特殊编译选项，该变量将合并到 INCLUDES 变量中。下面是示例值（需要根据实际安装路径和是否为64位VS来定）：
 
-      `-I"D:\Soft\VS2008\VC\include"`  (VC90x64)
+      `-I"D:\Soft\VS2008\VC\include"`  (VC90 x64)
 
       `-I"C:\Program Files\Microsoft Visual Studio\VC98\Include"`  (VC6)
 
@@ -103,27 +103,29 @@
 
 ### 主要环境变量（Linux和MacOSX可能不需要设置）
 
-* **SWIG_BIN**: 包含 swig.exe 的目录，末尾有目录分隔符。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
+要使用SWIG插件功能的话，必须安装 [SWIG](http://www.swig.org/download.html "Download SWIG")，并根据需要安装 [Python](http://downloads.activestate.com/ActivePython/releases/ "Download ActivePython")、[Perl](http://downloads.activestate.com/ActivePerl/releases/ "Download ActivePerl")、[Java](http://www.oracle.com/technetwork/java/javase/downloads/ "Download JDK")、Ruby 等一种或多种开发包。在 Linux 和 Mac OS X 上可能已经安装了这些开发包，且可能不需要再配置环境变量。
+
+* **SWIG_BIN**: 包含 swig.exe 的目录，末尾有反斜号。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
 
 * **PYTHON_INCLUDE**: 包含 python.h 的目录。
 
-* **PYTHON_LIB**: 包含 python 库文件的目录，在 Windows 上需要设置。
+* **PYTHON_LIB**: 包含 Python 库文件的目录，在 Windows 上需要设置。
 
-* **PYTHON_LIBFILE**: python 库文件名，没有后缀名。由于 [ActivePython](http://downloads.activestate.com/ActivePython/releases/ "Download ActivePython") 默认是用VC++编译的，因此如果使用该 Python 发行版时也需要使用VC++编译Python插件，例如使用 ActivePython 2.7 时该变量填写为 `python27`。
+* **PYTHON_LIBFILE**: Python 库文件名，没有后缀名。由于 [ActivePython](http://downloads.activestate.com/ActivePython/releases/ "Download ActivePython") 默认是用VC++编译的，因此如果使用该 Python 发行版时也需要使用VC++编译Python插件，例如使用 ActivePython 2.7 时该变量填写为 `python27`。
 
 * **PERL5_INCLUDE**: 包含 perl.h 的目录。
 
-* **PERL5_LIB**: 包含 perl 库文件的目录，在 Windows 上需要设置。
+* **PERL5_LIB**: 包含 Perl 库文件的目录，在 Windows 上需要设置。
 
-* **PERL5_LIBFILE**: perl 库文件名，没有后缀名。
+* **PERL5_LIBFILE**: Perl 库文件名，没有后缀名。
 
 * **RUBY_INCLUDE**: 包含 ruby.h 的目录。
-* **RUBY_LIB**: 包含 ruby 库文件的目录，在 Windows 上需要设置。
-* **RUBY_LIBFILE**: ruby 库文件名，没有后缀名。
+* **RUBY_LIB**: 包含 Ruby 库文件的目录，在 Windows 上需要设置。
+* **RUBY_LIBFILE**: Ruby 库文件名，没有后缀名。
 
 * **JAVA_INCLUDE**: 包含 jni.h 的目录。
 
-* **JAVA_BIN**: 包含 javac.exe 的目录，末尾有目录分隔符。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
+* **JAVA_BIN**: 包含 javac.exe 的目录，末尾有反斜号。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
 
 ### 自动形成的辅助常量
 
