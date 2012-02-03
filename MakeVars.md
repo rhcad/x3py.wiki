@@ -22,7 +22,7 @@
 如果需要使用VC++编译器进行编译，需要定义VCBIN环境变量、在Windows上安装Unix环境模拟软件 
 [MSYS](http://www.mingw.org/wiki/MSYS/ "mingw.org/wiki/MSYS")，还需要使用 [GCC](http://tdm-gcc.tdragon.net/download "Download GCC") 进行文件依赖分析（生成.d文件，不需要GCC编译）。
 
-对于VC++6.0，需要将 MSDev98\Bin 目录（例如 `C:\Program Files\Microsoft Visual Studio\Common\MSDev98\Bin` ）添加到 PATH 环境变量中，否则 cl.exe 会找不到依赖的DLL。
+如果编译时 cl.exe 报告找不到 mspdb*.dll，则将这一个DLL复制到 cl.exe 所在目录，或者将将该DLL所在目录添加到 PATH 环境变量。
 
 * **VCBIN**
 
