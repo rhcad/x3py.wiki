@@ -144,3 +144,14 @@
 * SWIG_PRE: 
 * SWIG_EXT: 
 * WRAPFILE: 
+
+## 三、make 编译说明
+
+### MSYS命令行编译的快捷方式
+
+在Windows上用[MSYS](http://www.mingw.org/wiki/MSYS/ "Download MSYS for Windows")进行make时，每次都要进入特定的代码目录，下面介绍一种快捷方式。假设x3py的代码下载到 E:\x3py\ 下，则在MSYS的~目录下（<msys_setuppath>\home\<youruser>\）创建Makefile文件，其内容如下（@cd前为制表符）：
+
+    all python perl5 java ruby php r clean cleanall rebuild:
+    <a_tab_char>@cd e:; cd x3py; $(MAKE) $@
+
+这样每次进入MSYS环境时，直接输入`make`、`make all python`或`make rebuild`就能立即编译。
