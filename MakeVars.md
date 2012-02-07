@@ -85,9 +85,9 @@
 
 ### 其他C++环境变量
 
-* **QT4_INCLUDE**: QT4框架的包含路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\include`，QT4在Windows上有VS2008和MinGW等发布版本，在Linux上可能已安装了QT4。
+* **QT4_INCLUDE**: [QT4](http://qt.nokia.com/downloads "Download QT4") 框架的包含路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\include`，QT4在Windows上有VS2008和MinGW等发布版本，在Linux上可能已安装了QT4。
 
-* **QT4_LIB**: QT4框架的库文件路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\lib`，在Linux上可能已安装了QT4。
+* **QT4_LIB**: [QT4](http://qt.nokia.com/downloads "Download QT4") 框架的库文件路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\lib`，在Linux上可能已安装了QT4。
 
 
 ### 路径常量
