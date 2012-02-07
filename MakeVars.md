@@ -82,6 +82,14 @@
 * OBJEXT: 目标文件后缀名
 * APPEXT: 程序后缀名
 
+
+### 其他C++环境变量
+
+* **QT4_INCLUDE**: QT4框架的包含路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\include`，QT4在Windows上有VS2008和MinGW等发布版本，在Linux上可能已安装了QT4。
+
+* **QT4_LIB**: QT4框架的库文件路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\lib`，在Linux上可能已安装了QT4。
+
+
 ### 路径常量
 
 * ROOTDIR: 根 Makefile 文件所在的相对目录，该目录下有 config.mk 文件。
