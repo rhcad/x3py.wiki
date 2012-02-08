@@ -9,7 +9,7 @@ This is Simplified Chinese Edition Document of x3py framework.
 1. [如何实现插件](wiki/DevolopPlugin)
 1. [如何创建插件工程](wiki/CreateProject)
 1. [静态库插件](wiki/StaticLibPlugin)
-1. [Makefile说明](wiki/MakeVars)
+1. [Makefile 说明](wiki/MakeVars)
 1. [事件驱动机制（Observer）](wiki/Observer)
 1. [目录结构](wiki/FolderStructure)
 1. [关于SWIG](wiki/AboutSWIG)(TODO)
