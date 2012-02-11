@@ -6,11 +6,11 @@
 
 * **PROJNAME**: 工程名，一般与实现文件所在文件夹同名。
 
-* **PKGNAME**: 包名，用于形成包含路径，可以不定义。工程源码目录一般为 `source\$(PKGNAME)\$(PROJNAME)\`，对外接口文件可放在 `interface\$(PKGNAME)\$(PROJNAME)\` 或 `interface\$(PKGNAME)\`。
+* **PKGNAME**: 包名，用于形成头文件包含路径和形成C#命名空间。工程源码目录一般为 `source\$(PKGNAME)\$(PROJNAME)\`，对外接口文件可放在 `interface\$(PKGNAME)\$(PROJNAME)\` 或 `interface\$(PKGNAME)\`。
 
 * **TARGET**: 工程最终输出文件（动态库、静态库、程序）的文件名，带有路径，通常输出到 `$(INSTALL_DIR)` 目录或其子目录下，例如 `$(PLUGINS_DIR)`。程序的TARGET一般设置为 `$(INSTALL_DIR)/$(PROJNAME)$(APPEXT)` ，插件的TARGET一般设置为 `$(PLUGINS_DIR)/$(PROJNAME).pln` ，静态库的TARGET一般设置为 `$(PLUGINS_DIR)/$(PROJNAME)$(LIBEXT)` 。
 
-* **INCLUDES**: 用于编译C++文件的包含路径参数，每个路径以-I开头， 格式形如 `-Ipath1 -Ipath2 -I"path with space"`，该参数将和`$(CPPFLAGS)`一起用于编译。
+* **INCLUDES**: 用于编译C++文件的包含路径参数，每个路径以-I开头， 格式形如 `-Ipath1 -Ipath2 -I"path with space"`，该参数将和`$(CPPFLAGS)`一起用于编译。PKGNAME 会自动加到 INCLUDES 中，如果工程还需要额外的包含路径，可以扩充到 INCLUDES ，例如`INCLUDES += -I$(INTERFACE_DIR)/otherpkg `。
 
 * **LIBS**: 用于链接的库文件路径和库文件的参数。每个库路径的格式为 `$(LIBPATHFLAG)yourlibpath`；每个库文件的格式为 `$(LIBFLAG)$(LIBPRE)yourlibname$(LIBEND)`；如果是外部VC++库文件，则没有LIBPRE，格式为 `$(LIBFLAG)yourlibname$(LIBEND)` 或直接写为 `yourlibname.lib` 。
 
@@ -22,7 +22,7 @@
 如果需要使用VC++编译器进行编译，需要定义VCBIN环境变量、在Windows上安装Unix环境模拟软件 
 [MSYS](http://www.mingw.org/wiki/MSYS/ "mingw.org/wiki/MSYS")，还需要使用 [GCC](http://tdm-gcc.tdragon.net/download "Download GCC") 进行文件依赖分析（生成.d文件，不需要GCC编译）。
 
-如果编译时 cl.exe 报告找不到 mspdb80.dll 或 mspdb60.dll，则将这一个DLL复制到 cl.exe 所在目录（但会引起在VS IDE中编译错误，又得删掉），或者将将该DLL所在目录添加到 PATH 环境变量。
+如果编译时 cl.exe 报告找不到 mspdb80.dll 或 mspdb60.dll，则将这一个DLL复制到 cl.exe 所在目录（但会引起在VS IDE中编译错误，又得临时删掉），或者将将该DLL所在目录添加到 PATH 环境变量。
 
 * **VCBIN**
 
@@ -137,6 +137,8 @@
 
 * **JAVA_BIN**: 包含 javac.exe 的目录，末尾有反斜号。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
 
+* **CSC_BIN**: 包含 csc.exe 的目录，用于 C# 编译，末尾有反斜号。在 Windows 上需要设置，或者将目录加入到 PATH 环境变量中。
+
 ### 自动形成的辅助常量
 
 * SWIG_TYPE: 在根 Makefile 文件中自动定义，例如执行 `make python perl5` 就自动定义并编译。
@@ -161,7 +163,11 @@
 
 在Windows上用[MSYS](http://www.mingw.org/wiki/MSYS/ "Download MSYS for Windows")进行make时，每次都要进入特定的代码目录，下面介绍一种快捷方式。假设x3py的代码下载到 E:\x3py\ 下，则在MSYS的~目录下（<msys_setuppath>\home\<youruser>\）创建Makefile文件，其内容如下（@cd前为制表符）：
 
-    all python perl5 java ruby php r clean cleanall rebuild:
-    <a_tab_char>@cd e:; cd x3py; $(MAKE) $@
+    SWIGS      =python perl5 java csharp ruby php lua r
+    CLEANSWIGS =$(addsuffix .clean, $(SWIGS))
+    .PHONY: all clean cleanall $(SWIGS)
 
-这样每次进入MSYS环境时，直接输入`make`、`make all python`或`make rebuild`就能立即编译。
+    all clean cleanall $(SWIGS) $(CLEANSWIGS):
+    	@cd e:; cd x3py; $(MAKE) $@
+
+这样每次进入MSYS环境时，直接输入`make`、`make all python`或`make clean`就能立即编译。
