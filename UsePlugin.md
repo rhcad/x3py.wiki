@@ -11,7 +11,7 @@
     {
         x3::Object<ISimple> p(clsidSimple);     // 给定类ID创建对象
 
-        if (p)                  // 检查是否创建成功，或 if (p.valid())
+        if (p)                  // 检查是否创建成功，或 if (p->valid())
         {
             p->add(1, 2);       // 调用接口函数，就像普通指针一样
         }
