@@ -123,7 +123,7 @@
     {
     }
 
-其中 `x3InitializePlugin()` 和 `x3UninitializePlugin()` 函数由自己实现，用于额外的初始化和释放操作。
+其中 `x3InitializePlugin()` 和 `x3UninitializePlugin()` 函数由自己实现，用于额外的初始化和释放操作。这两个函数可以在module.cpp或其他CPP文件中实现，在同一个动态库或程序模块中只能实现一次。
 
 如果某个插件不实现任何接口，只使用其他插件的接口，则可以在module.cpp中使用下面更简单的形式：
 
