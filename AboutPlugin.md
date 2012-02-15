@@ -28,11 +28,11 @@ Python、Perl、Ruby、Java、C#、PHP 等编程语言如果需要使用C++插�
 ### 1、加载插件
 ![加载插件的序列图](http://hiphotos.baidu.com/x3py/pic/item/5b90b59da0ec08fa69910fec59ee3d6d54fbda09.jpg)
 
-使用 x3LoadLibrary 函数加载动态库文件。使用此函数而不是WinAPI的 LoadLibraryA 函数，是为了确保在VC++、Win GCC、Linux、Mac 等编译环境下能正常加载动态库文件，且确保自动调用 x3InitPlugin 函数进行插件初始化。
+使用 x3LoadLibrary 函数加载动态库文件。使用此函数而不是WinAPI的 LoadLibraryA 函数，是为了确保在VC++、MinGW GCC、Linux、Mac 等编译环境下能正常加载动态库文件，且确保自动调用 x3InitPlugin 函数进行插件初始化。
 
-x3InitPlugin 函数用于在插件加载时进行初始化、向管理器登记（x3RegisterPlugin）此插件的所有类ID（CLSID串）。通过在插件CPP文件中包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 文件，自动实现了 x3InitPlugin。
+x3InitPlugin 函数用于在插件加载时进行初始化、向管理器登记（x3RegisterPlugin）此插件的所有类ID（CLSID串）。通过在插件CPP文件中包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 文件，自动实现了 x3InitPlugin。插件动态库被多次加载时不会多次重复初始化，这是在 x3InitPlugin 函数中通过计数来保证的。
 
-x3Initialize 函数由各个插件自行实现，用来完成附加的初始化操作。
+x3Initialize 函数由各个插件自行实现，用来完成附加的初始化操作，由 x3InitPlugin 函数调用。
 
 插件加载方式的详细说明见 [如何加载插件](https://github.com/rhcad/x3py/wiki/LoadPlugin)。
 
@@ -40,11 +40,11 @@ x3Initialize 函数由各个插件自行实现，用来完成附加的初始化�
 ### 2、卸载插件
 ![卸载插件的序列图](http://hiphotos.baidu.com/x3py/pic/item/2e18820ca8d3fd1ffa87be71304e251f94ca5f10.jpg)
 
-使用 x3FreeLibrary 函数卸载动态库文件。使用此函数而不是WinAPI的 FreeLibrary 函数，是为了确保在VC++、Win GCC、Linux、Mac 等编译环境下能正常卸载动态库文件，且确保自动调用 x3FreePlugin 函数进行插件注销。
+使用 x3FreeLibrary 函数卸载动态库文件。使用此函数而不是WinAPI的 FreeLibrary 函数，是为了确保在VC++、MinGW GCC、Linux、Mac 等编译环境下能正常卸载动态库文件，且确保自动调用 x3FreePlugin 函数进行插件注销。
 
 x3FreePlugin 函数用于在插件卸载时进行对象释放、向管理器注销（x3UnregisterPlugin）此插件的信息。通过在插件CPP文件中包含 [pluginimpl.h](https://github.com/rhcad/x3py/blob/master/interface/core/module/pluginimpl.h "module/pluginimpl.h") 文件，自动实现了 x3FreePlugin。
 
-x3Uninitialize 函数由各个插件自行实现，用来完成附加的资源释放操作。
+x3Uninitialize 函数由各个插件自行实现，用来完成附加的资源释放操作，由 x3FreePlugin 函数调用。
 
 ### 3、使用插件接口
 ![使用插件接口的序列图](http://hiphotos.baidu.com/x3py/pic/item/1f4db890d158ccbfdd32a97119d8bc3eb0354110.jpg)
