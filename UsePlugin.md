@@ -69,6 +69,9 @@
     x3::AnyObject CSimple::createSimple()
     {
         return x3::Object<ISimple>(clsidSimple);
+        // x3::Object<ISimple> simp(clsidSimple);
+        // do something with simp
+        // return simp;
     }
 
 
