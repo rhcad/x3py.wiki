@@ -22,7 +22,7 @@
 如果需要使用VC++编译器进行编译，需要定义VCBIN环境变量、在Windows上安装Unix环境模拟软件 
 [MSYS](http://www.mingw.org/wiki/MSYS/ "mingw.org/wiki/MSYS")，还需要使用 [GCC](http://tdm-gcc.tdragon.net/download "Download GCC") 进行文件依赖分析（生成.d文件，不需要GCC编译）。
 
-如果编译时 cl.exe 报告找不到 mspdb80.dll 或 mspdb60.dll，则将这一个DLL复制到 cl.exe 所在目录（但会引起在VS IDE中编译错误，又得临时删掉），或者将将该DLL所在目录添加到 PATH 环境变量。
+如果在Win32平台编译时 cl.exe 报告找不到 mspdb80.dll 或 mspdb60.dll，则可以使用三种方法之一：1）将 cl.exe 所在的 bin 目录复制到另一个目录，将所缺的 mspdb80.dll 复制到这个新目录，然后将 VCBIN 设置为该目录；2）将这一个DLL复制到 cl.exe 所在目录（但会引起在VS IDE中编译错误，又得临时删掉）；3）或者将将该DLL所在目录添加到 PATH 环境变量。在x64平台编译时没有该问题。
 
 * **VCBIN**
 
