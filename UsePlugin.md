@@ -17,6 +17,8 @@
         }
 
         x3::Object<ISimple2> other(p);  // 从已有对象得到其他接口的实例
+        
+        // other = p;            除了拷贝构造，也可以使用赋值形式
 
         if (other->valid())      // or if(other) 
         {
