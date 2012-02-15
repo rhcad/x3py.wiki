@@ -18,7 +18,7 @@
 
         x3::Object<ISimple2> other(p);  // 从已有对象得到其他接口的实例
 
-        if (other.valid())      // 用 if (p.valid()) 或 if(p) 检查
+        if (other->valid())      // or if(other) 
         {
             std::vector<int> nums;
             other->add(nums);   // 调用新接口的函数
