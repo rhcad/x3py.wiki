@@ -19,7 +19,7 @@
 
 ### 3、Python等语言使用C++插件
 
-Python、Perl、Ruby、Java、C#、PHP 等编程语言如果需要使用C++插件，可以通过使用[SWIG](http://www.swig.org/)以代理的方式实现；原理为在SWIG代码中调用C++插件，然后编译SWIG代码，即可生成对应编程语言的可调用扩展模块。
+Python、Perl、Ruby、Java、C#、PHP 等编程语言如果需要使用C++插件，可以通过使用[SWIG](http://www.swig.org/)以代理的方式实现；原理为：使用SWIG生成面向特定编程语言的封装代码，在该封装代码中调用C++插件，然后编译该封装代码就得到能让对应编程语言可调用的扩展模块。
 
 ## 二、插件调用过程
 
