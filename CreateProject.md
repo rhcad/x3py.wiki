@@ -20,7 +20,7 @@ makeplugin.py 的功能：复制一个工程的所有文件到新的目录，然
 
 1. 在工程属性中加入包含路径
 
-    包含内核接口目录 `..\..\interface\core` 和其他必要的包的接口目录，例如 `..\..\interface\yourpackage` ，需要根据实际目录情况来设置 interface 目录的相对目录名。
+    包含内核接口目录 `..\..\interface\core` 和其他必要的包的接口目录，例如 `..\..\interface\yourpackage` ，需要根据实际目录情况来设置 interface 目录的相对目录名。如果不想为每个新建的工程设置接口包含目录，可以把 `..\..\interface\core` 或其绝对地址添加到 VC++ Tools 全局选项的 Include Files 中。
 
 1. 包含插件实现文件
 
