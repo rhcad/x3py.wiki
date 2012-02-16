@@ -16,7 +16,7 @@ makeplugin.py 的功能：复制一个工程的所有文件到新的目录，然
 
 ## 方法二、手动创建工程 ##
 
-使用 VC++ 的向导创建工程（MFC App、MFC DLL、Win32 DLL、ActiveX 等）后，按照下列步骤可配置为插件工程。
+使用 VC++ 的向导创建工程（MFC App、MFC DLL、Win32 DLL、ActiveX、ATL、Console 等）后，按照下列步骤可配置为插件工程。
 
 1. 在工程属性中加入包含路径
 
