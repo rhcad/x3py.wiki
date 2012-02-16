@@ -1,5 +1,7 @@
 # Makefile 说明
 
+软件安装和部分编译测试说明还可参考代码中的 [INSTALL-win.txt](https://github.com/rhcad/x3py/blob/master/INSTALL-win.txt) 或 [INSTALL-unix.txt](https://github.com/rhcad/x3py/blob/master/INSTALL-unix.txt) 。
+
 ## 一、变量说明（C++程序和插件）
 
 ### 常用重要变量
