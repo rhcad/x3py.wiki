@@ -10,5 +10,5 @@
 * **projects** - VC++等开发工具的工程文件，不放代码文件
 * **tools** - 实用工具
 * **build** - 编译出的文件
-  * **plugins** - 插件目录
+  * **plugins** - 插件目录，供C++程序使用
   * **python** - 供Python代码使用的扩展库的目录，其下可包含多个python包
