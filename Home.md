@@ -1,6 +1,6 @@
 Welcome to the x3py wiki!
 
-This is Simplified Chinese Edition Document of x3py framework.
+This is Simplified Chinese Edition Document of x3py framework (轻量级的C++插件框架).
 
 1. [设计目的](wiki/WhyDesign)
 1. [插件原理](wiki/AboutPlugin)
