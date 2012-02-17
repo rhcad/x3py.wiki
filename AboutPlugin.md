@@ -47,7 +47,7 @@ x3FreePlugin 函数用于在插件卸载时进行对象释放、向管理器注�
 x3Uninitialize 函数由各个插件自行实现，用来完成附加的资源释放操作，由 x3FreePlugin 函数调用。
 
 ### 3、使用插件接口
-![使用插件接口的序列图](http://hiphotos.baidu.com/x3py/pic/item/1f4db890d158ccbfdd32a97119d8bc3eb0354110.jpg)
+![使用插件接口的序列图](http://hiphotos.baidu.com/x3py/pic/item/e67e0a618bd4b31c2b1a360e87d6277f9f2ff883.jpg)
 
 通过使用智能指针模板类 [x3::Object](https://github.com/rhcad/x3py/blob/master/interface/core/objptr.h "objptr.h") 来使用插件接口，自动处理引用计数。
 
