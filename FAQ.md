@@ -8,4 +8,4 @@
 
 2. 将代码打包到其他电脑 Linux 等系统下编译时因文件时间是未来的而无法正常编译
 
-    在 Linux 或 MacOSX 等系统上先执行 `make cleanall` ，自动使用touch将文件时间改为当前时间，然后就可以使用 `make` 或 `make py` 等编译了。
+    在 Linux 或 MacOSX 等系统上先执行 `make touch` ，自动使用touch将文件修改时间改为当前时间，然后就可以使用 `make` 或 `make py` 等编译了。
