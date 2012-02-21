@@ -12,8 +12,10 @@ This is Simplified Chinese Edition Document of x3py framework (轻量级的C++�
 1. [Makefile 说明](wiki/MakeVars)
 1. [事件驱动机制（Observer）](wiki/Observer)
 1. [目录结构](wiki/FolderStructure)
-1. [其他常见问题](wiki/FAQ)
-1. [关于SWIG](wiki/AboutSWIG)(TODO)
+1. [其他常见问题 FAQ](wiki/FAQ)
+
+***
+
 1. [用SWIG实现集成插件](wiki/UseSWIG)(TODO)
 1. [常见的插件架构模式](wiki/ArchitecturePattern)(TODO)
 1. [如何记录日志](wiki/Logging)(TODO)
