@@ -60,11 +60,11 @@
 * **VCLIBS**
 
       VC++的库文件路径和链接选项的参数，将合并到 LIBS 变量中。该变量包含VC++特殊链接选项，每个选项以减号开头而不是以除号开头。
-      下面是示例值（需要根据实际安装路径来定）：
+      下面是示例值（需要根据实际安装路径来定，例如64位编译时改为 `-MACHINE:X64`）：
 
-      `-MACHINE:X64 -libpath:"D:\Soft\VS2008\VC\lib -libpath:"C:\Program Files\Microsoft SDKs\Windows\v6.0A\Lib" "`
+      `-MACHINE:X86 -libpath:"D:\Soft\VS2008\VC\lib" -libpath:"D:\Soft\VS2008\VC\atlmfc\lib" -libpath:"C:\Program Files\Microsoft SDKs\Windows\v6.0A\Lib"`
 
-      `-MACHINE:I386 -libpath:"C:\Program Files\Microsoft Visual Studio\VC98\Lib"`  (VC6)
+      `-MACHINE:X86 -libpath:"C:\Program Files\Microsoft Visual Studio\VC98\Lib"`  (VC6)
 
 ### 自动形成的命令常量
 
