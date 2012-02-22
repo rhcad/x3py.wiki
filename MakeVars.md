@@ -46,12 +46,16 @@
 
 * **WINSDKINC**
 
-      包含VC++特殊编译选项和 Microsoft Windows SDK 的包含路径（用 VC2005或2008时），格式参见INCLUDES，每个选项以减号开头而不是以除号开头。
+      包含 Microsoft Windows SDK 的包含路径（用 VC2005或2008时），格式参见INCLUDES。下面是示例值（需要根据实际安装路径来定）：
+
+      `-I"C:\Program Files\Microsoft SDKs\Windows\v6.0A\Include"`
+
+* **VCFLAGS**
+
+      包含VC++特殊编译选项，每个选项以减号开头而不是以除号开头。
       下面是示例值（需要根据实际安装路径来定）：
 
-      `-EHsc -MD -W4 -DUNICODE -I"C:\Program Files\Microsoft SDKs\Windows\v6.0A\Include"`
-
-      `-EHsc -MD -W3 -DUNICODE`  (VC6)
+      `-EHsc -MD -W3 -DUNICODE`
 
 * **VCLIBS**
 
@@ -87,10 +91,13 @@
 
 ### 其他C++环境变量
 
-* **QT4_INCLUDE**: [QT4](http://qt.nokia.com/downloads "Download QT4") 框架的包含路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\include`，QT4在Windows上有VS2008和MinGW等发布版本，在Linux上可能已安装了QT4。
+* **QTDIR**: [QT4](http://qt.nokia.com/downloads "Download QT4") 框架在 Windows 上的安装路径，Linux 上不需要设置。例如可能为 `D:\Soft\Qt_4.8.1_VS2008`，QT4在Windows上有VS2008和MinGW等发布版本，在Linux上可能已安装了QT4。
 
-* **QT4_LIB**: [QT4](http://qt.nokia.com/downloads "Download QT4") 框架的库文件路径。例如在Windows上可能为 `D:\Soft\Qt_4.8.0\lib`，在Linux上可能已安装了QT4。
+* **QT4_INCLUDE**: [QT4](http://qt.nokia.com/downloads "Download QT4") 框架的包含路径，Windows 上不需要设置，其他操作系统下与默认值不同时可设置。
 
+* **QT4_LIB**: [QT4](http://qt.nokia.com/downloads "Download QT4") 框架的库文件路径，Windows 上不需要设置，其他操作系统下与默认值不同时可设置。
+
+* **WINSDKBIN**: 包含 rc.exe 的目录，用于资源文件 *.rc 的编译链接，末尾有反斜号。在 Windows 上Make时需要设置，或者将目录加入到 PATH 环境变量中。
 
 ### 路径常量
 
@@ -109,7 +116,8 @@
 * IS_MACOSX: 所在操作系统为 Mac OS X 或未定义
 * IS_CONSOLE: 当前程序为控制台程序或未定义，在包含config.mk前加上 `APPTYPE  =console` 来标识控制台程序
 * IS_LIB: 当前工程为静态库或未定义，在包含config.mk前加上 `CPPFLAGS += -D_LIB` 来标识静态库
-
+* IS_AFXDLL: 当前工程为MFC程序或MFC常规动态库时在包含config.mk前加上 `CPPFLAGS += -D_AFXDLL` 来标识，其他工程类型时此值未定义
+* IS_AFXEXT: 当前工程为MFC扩展动态库时在包含config.mk前加上 `CPPFLAGS += -D_AFXDLL -D_AFXEXT` 来标识，其他工程类型时此值未定义
 
 ## 二、变量说明（SWIG插件）
 
@@ -163,13 +171,13 @@
 
 ### MSYS命令行编译的快捷方式
 
-在Windows上用[MSYS](http://www.mingw.org/wiki/MSYS/ "Download MSYS for Windows")进行make时，每次都要进入特定的代码目录，下面介绍一种快捷方式。假设x3py的代码下载到 E:\x3py\ 下，则在MSYS的~目录下（<msys_setuppath>\home\<youruser>\）创建Makefile文件，其内容如下（@cd前为制表符）：
+在Windows上用[MinGW MSYS](http://www.mingw.org/wiki/MSYS/ "Download MSYS for Windows")进行make时，每次都要进入特定的代码目录，下面介绍一种快捷方式。假设x3py的代码下载到 E:\x3py\ 下，则在MSYS的~目录下（<msys_setuppath>\home\<youruser>\）创建Makefile文件，其内容如下（@cd前为制表符）：
 
-    SWIGS      =python perl5 java csharp ruby php lua r
+    SWIGS  =python perl5 java csharp ruby php lua r
     CLEANSWIGS =$(addsuffix .clean, $(SWIGS))
-    .PHONY: all clean cleanall $(SWIGS)
-
-    all clean cleanall $(SWIGS) $(CLEANSWIGS):
+    .PHONY:	clean cleanall py $(SWIGS)
+    
+    all clean cleanall py $(SWIGS) $(CLEANSWIGS):
     	@cd e:; cd x3py; $(MAKE) $@
 
-这样每次进入MSYS环境时，直接输入`make`、`make all python`或`make clean`就能立即编译。
+这样每次进入MSYS环境时，直接输入`make`、`make all py`或`make clean`就能立即编译。
