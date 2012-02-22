@@ -55,7 +55,7 @@
       包含VC++特殊编译选项，每个选项以减号开头而不是以除号开头。
       下面是示例值（需要根据实际安装路径来定）：
 
-      `-EHsc -MD -W3 -DUNICODE`
+      `-EHsc -MD -W3 -GR -DUNICODE`
 
 * **VCLIBS**
 
