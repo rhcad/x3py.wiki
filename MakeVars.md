@@ -181,7 +181,7 @@
 
 ### MSYS命令行编译的快捷方式
 
-在Windows上用[MinGW MSYS](http://www.mingw.org/wiki/MSYS/ "Download MSYS for Windows")进行make时，每次都要进入特定的代码目录，下面介绍一种快捷方式。假设x3py的代码下载到 E:\x3py\ 下，则在MSYS的~目录下（<msys_setuppath>\home\<youruser>\）创建Makefile文件，其内容如下（@cd前为制表符）：
+在Windows上用[MinGW MSYS](http://www.mingw.org/wiki/MSYS/ "Download MSYS for Windows")进行make时，每次都要进入特定的代码目录，下面介绍一种快捷方式。假设x3py的代码下载到 E:\x3py\ 下，则在MSYS的~目录下（`<msys_setuppath>\home\<youruser>\`）创建Makefile文件，其内容如下（@cd前为制表符）：
 
     SWIGS  =python perl5 java csharp ruby php lua r
     CLEANSWIGS =$(addsuffix .clean, $(SWIGS))
