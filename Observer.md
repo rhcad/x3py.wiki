@@ -1,8 +1,8 @@
 # 事件驱动机制（Observer）
 
-## 一、事件驱动原理
-
 事件驱动机制的主要用途是在不同模块之间实现松耦合（相互隔离）、将复杂的调用流程分离为多个独立操作片断、实现功能扩展点。
+
+## 一、事件驱动原理
 
 事件驱动机制的具体例子见 [example\observerex](https://github.com/rhcad/x3py/tree/master/source/example/observerex "source/example/observerex")。
 
