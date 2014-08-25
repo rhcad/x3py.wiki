@@ -13,3 +13,7 @@
 1. 是否可以只使用VC++，不使用 SWIG、Python ？
 
     在VC++中打开工作区文件x3py_vc90或x3py_vc80后，会看到一个swig 工程分组包，其下包含python、perl、java等子包，可以选中swig 包卸载其下所有工程（Unload Projects in Solution Folder），或者删除该包，或者不编译该包下的工程。另外在使用 makeplugin.py 创建工程时在最后一步不要输入y（默认为n）就不会创建出SWIG相关文件。
+
+1. 在我的插件中出现“LOCALAPI重定义或未定义”问题
+
+    需要在使用插件接口的cpp文件中包含plugininc.h。
