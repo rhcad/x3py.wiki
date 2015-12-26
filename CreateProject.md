@@ -53,3 +53,16 @@ makeplugin.py 的功能：复制一个工程的所有文件到新的目录，然
         XDEFINE_EMPTY_MODULE()
 
     提示：由于VC++向导生成的CPP文件一般都先包含stdafx.h，因此 module/plugininc.h 文件无论包含与否都可。使用VC++时可以不需要 module/plugininc.h 和 interface\core\portability 目录。
+
+## Create a plugin project with CodeBlocks
+
+1. Create a new project using the wizard such as 'Shared library'.
+
+   - Language: C++.
+   - Let's assume the position of new project is `x3py/projects/codeblocks`.
+
+2. Set the project build options (Search directories | Compiler).
+
+   `../../../interface/core` and your customized paths such as `../../../interface/example`.
+
+3. Add *.h and *.cpp files of your plugin, such as `x3py/source/example/plsimple`.
